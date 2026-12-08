@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3D5919" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="eleventh8 JP" />
+  <meta name="description" content="Ứng dụng học tiếng Nhật cho người mới bắt đầu: 3 bảng chữ cái (Hiragana, Katakana, Kanji), ngữ pháp cơ bản N5-N4, mẫu câu giao tiếp và hướng dẫn gõ tiếng Nhật." />
+  <title>eleventh8 — Tiếng Nhật Cho Người Mới Bắt Đầu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192x192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
+  <!-- Google Fonts: Hammersmith One (brand & unaccented text), Be Vietnam Pro (tiếng Việt có dấu), Noto Sans JP (tiếng Nhật) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Hammersmith+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Header giữ nguyên cấu trúc logo gốc, không tự ý ghép lại chữ/số -->
+  <header class="site-header">
+    <div class="header-grid">
+      <div class="brand-lockup" role="banner">
+        <img src="./assets/logo.png" alt="eleventh8" class="brand-square-img" />
+        <div class="brand-meta-group">
+          <span class="brand-sub font-brand">NIHONGO STUDIO</span>
+          <span class="brand-caption">Tiếng Nhật cho người mới bắt đầu</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" title="Tiến độ ghi nhớ chữ cái">
+          <span class="dot-accent"></span>
+          <span id="masteredCount" class="font-brand">0</span> đã thuộc
+        </div>
+        <button id="installBtn" class="btn-install hidden" type="button">
+          Cài App <span class="font-brand">PWA</span>
+        </button>
+      </div>
+    </div>
+    <div class="axis-rule-horizontal"></div>
+  </header>
+
+  <!-- Thanh điều hướng chính -->
+  <nav class="main-nav" aria-label="Chức năng học tập">
+    <div class="nav-container">
+      <button class="nav-tab active" data-tab="alphabets" type="button">
+        <span class="tab-num font-brand">01</span> 3 Bảng Chữ Cái
+      </button>
+      <button class="nav-tab" data-tab="grammar" type="button">
+        <span class="tab-num font-brand">02</span> Ngữ Pháp <span class="font-brand">N5–N4</span>
+      </button>
+      <button class="nav-tab" data-tab="sentences" type="button">
+        <span class="tab-num font-brand">03</span> Mẫu Câu Cơ Bản
+      </button>
+      <button class="nav-tab" data-tab="typing" type="button">
+        <span class="tab-num font-brand">04</span> Hướng Dẫn Gõ (<span class="font-brand">PC &amp; Mobile</span>)
+      </button>
+      <button class="nav-tab" data-tab="quiz" type="button">
+        <span class="tab-num font-brand">05</span> Luyện Tập &amp; Gõ Thử
+      </button>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <!-- TAB 1: 3 BẢNG CHỮ CÁI -->
+    <section id="tab-alphabets" class="tab-panel active">
+      <div class="section-hero">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="font-brand">JAPANESE WRITING SYSTEM</span> · 日本語の文字</p>
+          <h1>3 Bảng Chữ Cái: <span class="font-brand">Hiragana, Katakana &amp; Kanji</span></h1>
+          <p class="lead">
+            Nhấn vào từng ô ký tự để nghe phát âm chuẩn Nhật (<span class="font-brand">Web Speech API</span>), xem cách gõ <span class="font-brand">Romaji</span> tương ứng và đánh dấu đã thuộc.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-controls">
+        <div class="script-switcher" role="tablist">
+          <button class="script-btn active" data-script="hiragana" type="button">
+            あ <span class="font-brand">Hiragana</span> <small>(Chữ mềm)</small>
+          </button>
+          <button class="script-btn" data-script="katakana" type="button">
+            ア <span class="font-brand">Katakana</span> <small>(Chữ cứng)</small>
+          </button>
+          <button class="script-btn" data-script="kanji" type="button">
+            漢 <span class="font-brand">Kanji</span> Cơ Bản <small>(72 chữ <span class="font-brand">N5</span>)</small>
+          </button>
+        </div>
+
+        <div id="kanaCategoryFilter" class="filter-pills">
+          <button class="pill active" data-cat="seion" type="button">Thanh âm (<span class="font-brand">Seion</span>)</button>
+          <button class="pill" data-cat="dakuon" type="button">Biến âm (<span class="font-brand">Dakuon / Handakuon</span>)</button>
+          <button class="pill" data-cat="yoon" type="button">Âm ghép (<span class="font-brand">Yoon</span>)</button>
+        </div>
+
+        <div id="kanjiSearchBox" class="search-box hidden">
+          <input type="search" id="kanjiSearchInput" placeholder="Tìm Kanji theo nghĩa Việt, âm Hán Việt, On/Kun..." />
+        </div>
+      </div>
+
+      <!-- Bảng hiển thị Kana hoặc Kanji -->
+      <div id="alphabetContainer" class="alphabet-grid"></div>
+    </section>
+
+    <!-- TAB 2: TỔNG HỢP NGỮ PHÁP -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="section-hero">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="font-brand">GRAMMAR REFERENCE</span> · 文法まとめ</p>
+          <h1>Tổng Hợp Ngữ Pháp Tiếng Nhật Nền Tảng</h1>
+          <p class="lead">
+            Hệ thống hóa theo nhóm chức năng: Cấu trúc câu cơ bản, trợ từ cốt lõi, chia động từ – tính từ và các mẫu ngữ pháp <span class="font-brand">N5–N4</span> thông dụng.
+          </p>
+        </div>
+      </div>
+
+      <div class="grammar-toolbar">
+        <div class="filter-pills" id="grammarFilter">
+          <button class="pill active" data-gcat="all" type="button">Tất cả (24 mẫu)</button>
+          <button class="pill" data-gcat="particle" type="button">Trợ từ cốt lõi</button>
+          <button class="pill" data-gcat="pattern" type="button">Mẫu câu <span class="font-brand">N5</span></button>
+          <button class="pill" data-gcat="conjugation" type="button">Chia thể &amp; <span class="font-brand">N4</span></button>
+        </div>
+        <input type="search" id="grammarSearch" class="search-input" placeholder="Tìm mẫu ngữ pháp (vd: は, を, ている, たい, から)..." />
+      </div>
+
+      <div id="grammarList" class="grammar-list"></div>
+    </section>
+
+    <!-- TAB 3: VÍ DỤ ĐẶT CÂU CƠ BẢN -->
+    <section id="tab-sentences" class="tab-panel">
+      <div class="section-hero">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="font-brand">BASIC SENTENCE PATTERNS</span> · 基本例文集</p>
+          <h1>Ví Dụ Đặt Câu Cơ Bản Theo Chủ Đề</h1>
+          <p class="lead">
+            Mỗi câu đều có chữ Nhật chuẩn, phiên âm <span class="font-brand">Romaji</span>, phân tích từng thành phần ngữ pháp (từng từ + vai trò trợ từ) và nút nghe phát âm.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="sentenceTopicFilter">
+        <button class="pill active" data-topic="all" type="button">Tất cả chủ đề</button>
+        <button class="pill" data-topic="intro" type="button">Chào hỏi &amp; Giới thiệu</button>
+        <button class="pill" data-topic="daily" type="button">Sinh hoạt &amp; Thời gian</button>
+        <button class="pill" data-topic="shopping" type="button">Mua sắm &amp; Nhà hàng</button>
+        <button class="pill" data-topic="travel" type="button">Đi lại &amp; Hỏi đường</button>
+        <button class="pill" data-topic="work" type="button">Học tập &amp; Công việc</button>
+      </div>
+
+      <div id="sentenceList" class="sentence-list"></div>
+    </section>
+
+    <!-- TAB 4: HƯỚNG DẪN CÁCH GÕ (TYPING INPUT) -->
+    <section id="tab-typing" class="tab-panel">
+      <div class="section-hero">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="font-brand">JAPANESE TYPING INPUT</span> · 日本語入力方法</p>
+          <h1>Hướng Dẫn Cách Gõ Tiếng Nhật (<span class="font-brand">Typing Input</span>)</h1>
+          <p class="lead">
+            Tập trung hoàn toàn vào <strong>cách bấm phím &amp; quy tắc chuyển đổi ký tự</strong> khi đang ở chế độ gõ tiếng Nhật trên bàn phím máy tính (<span class="font-brand">Romaji</span>) và bàn phím điện thoại (<span class="font-brand">12-Key Flick / QWERTY</span>).
+          </p>
+        </div>
+      </div>
+
+      <div class="device-switcher">
+        <button class="device-btn active" data-device="pc" type="button">
+          💻 Bàn Phím Máy Tính (<span class="font-brand">Romaji Input</span>)
+        </button>
+        <button class="device-btn" data-device="mobile" type="button">
+          📱 Bàn Phím Điện Thoại (<span class="font-brand">Flick 12-Key &amp; QWERTY</span>)
+        </button>
+      </div>
+
+      <!-- NỘI DUNG GÕ TRÊN MÁY TÍNH -->
+      <div id="typing-pc" class="typing-guide-panel active">
+        <div class="info-banner-orange">
+          <strong>Nguyên tắc vàng trên máy tính:</strong> Bạn gõ âm Latin (<span class="font-brand">Romaji</span>) → màn hình hiện chữ <span class="font-brand">Hiragana</span> có gạch chân nét đứt → nhấn <strong class="font-brand">Space</strong> (Dấu cách) để chuyển sang <span class="font-brand">Kanji / Katakana</span> → nhấn <strong class="font-brand">Enter</strong> để chốt chữ.
+        </div>
+
+        <div class="guide-grid-2">
+          <article class="guide-card">
+            <h3><span class="font-brand">1.</span> Các phím chức năng bắt buộc phải nhớ</h3>
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Phím bấm</th>
+                  <th>Tác dụng khi đang gõ tiếng Nhật</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd class="font-brand">Space</kbd></td>
+                  <td>Chuyển đổi (<span class="font-brand">Henkan</span>) cụm <span class="font-brand">Hiragana</span> đang gõ sang <strong>Kanji</strong> hoặc <strong>Katakana</strong>. Nhấn tiếp <span class="font-brand">Space</span> để mở danh sách chọn.</td>
+                </tr>
+                <tr>
+                  <td><kbd class="font-brand">Enter</kbd></td>
+                  <td><strong>Chốt ký tự</strong> (xác nhận từ đang chọn và xóa gạch chân). Phải nhấn <span class="font-brand">Enter</span> trước khi gõ dấu câu hoặc gửi tin nhắn.</td>
+                </tr>
+                <tr>
+                  <td><kbd class="font-brand">F6</kbd></td>
+                  <td>Chuyển toàn bộ cụm đang gõ thành <strong class="font-brand">Hiragana</strong> (ひらがな).</td>
+                </tr>
+                <tr>
+                  <td><kbd class="font-brand">F7</kbd></td>
+                  <td>Chuyển toàn bộ cụm đang gõ thành <strong class="font-brand">Katakana</strong> (カタカナ) — cực kỳ tiện khi gõ tên nước ngoài.</td>
+                </tr>
+                <tr>
+                  <td><kbd class="font-brand">F8</kbd></td>
+                  <td>Chuyển sang <span class="font-brand">Katakana</span> nửa độ rộng (ﾊﾝｶｸ).</td>
+                </tr>
+                <tr>
+                  <td><kbd class="font-brand">F9</kbd> / <kbd class="font-brand">F10</kbd></td>
+                  <td>Chuyển cụm đang gõ thành chữ Latin toàn độ rộng (ＡＢＣ) / nửa độ rộng (<span class="font-brand">ABC</span>).</td>
+                </tr>
+                <tr>
+                  <td><kbd class="font-brand">Shift</kbd> + <kbd class="font-brand">←</kbd> / <kbd class="font-brand">→</kbd></td>
+                  <td>Thu hẹp hoặc mở rộng vùng chữ đang bôi đen để chọn đúng ranh giới từ <span class="font-brand">Kanji</span>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="guide-card">
+            <h3><span class="font-brand">2.</span> Quy tắc gõ các âm dễ sai nhất trong <span class="font-brand">Romaji</span></h3>
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Muốn ra chữ</th>
+                  <th>Cách bấm phím chính xác</th>
+                  <th>Ví dụ thực tế</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ん</strong> (<span class="font-brand">N</span> đứng riêng)</td>
+                  <td>Gõ <strong class="font-brand">nn</strong> (2 chữ n) hoặc <strong class="font-brand">n'</strong></td>
+                  <td><code class="font-brand">konnnichiwa</code> → こんにちは<br/><code class="font-brand">tennki</code> → てんき</td>
+                </tr>
+                <tr>
+                  <td><strong>っ</strong> (Âm ngắt / <span class="font-brand">Tsu</span> nhỏ)</td>
+                  <td><strong>Gấp đôi phụ âm</strong> đứng ngay sau nó</td>
+                  <td><code class="font-brand">gakkou</code> → がっこう<br/><code class="font-brand">kitte</code> → きって</td>
+                </tr>
+                <tr>
+                  <td><strong>ぁ ぃ ぅ ぇ ぉ ゃ ゅ ょ</strong> (Chữ nhỏ lẻ)</td>
+                  <td>Thêm chữ <strong class="font-brand">x</strong> hoặc <strong class="font-brand">l</strong> phía trước</td>
+                  <td><code class="font-brand">xa</code> / <code class="font-brand">la</code> → ぁ<br/><code class="font-brand">xtsu</code> / <code class="font-brand">ltsu</code> → っ</td>
+                </tr>
+                <tr>
+                  <td><strong>を</strong> (Trợ từ <span class="font-brand">Wo</span>)</td>
+                  <td>Gõ <strong class="font-brand">wo</strong> (dù đọc là <span class="font-brand">"o"</span>)</td>
+                  <td><code class="font-brand">mizu wo nomu</code> → みずをのむ</td>
+                </tr>
+                <tr>
+                  <td><strong>づ</strong> và <strong>ぢ</strong></td>
+                  <td>Gõ <strong class="font-brand">du</strong> → づ, <strong class="font-brand">di</strong> → ぢ</td>
+                  <td><code class="font-brand">tsuduku</code> → つづく<br/><code class="font-brand">hanadi</code> → はなぢ</td>
+                </tr>
+                <tr>
+                  <td><strong>ー</strong> (Trường âm <span class="font-brand">Katakana</span>)</td>
+                  <td>Nhấn phím dấu gạch ngang <kbd class="font-brand">-</kbd></td>
+                  <td><code class="font-brand">ko-hi-</code> → コーヒー<br/><code class="font-brand">ra-men</code> → ラーメン</td>
+                </tr>
+                <tr>
+                  <td><strong>ふ</strong> (<span class="font-brand">Fu</span>)</td>
+                  <td>Gõ <strong class="font-brand">fu</strong> hoặc <strong class="font-brand">hu</strong></td>
+                  <td><code class="font-brand">fujisan</code> → ふじさん</td>
+                </tr>
+                <tr>
+                  <td><strong>ティ / ディ / ファ</strong> (Âm ngoại lai)</td>
+                  <td><code class="font-brand">thi</code> → ティ, <code class="font-brand">dhi</code> → ディ, <code class="font-brand">fa</code> → ファ</td>
+                  <td><code class="font-brand">pa-thi-</code> → パーティー<br/><code class="font-brand">fa-suto</code> → ファースト</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <article class="guide-card full-mt">
+          <h3><span class="font-brand">3.</span> Quy trình gõ một câu hoàn chỉnh trên máy tính (Từng phím một)</h3>
+          <div class="step-flow">
+            <div class="step-box">
+              <span class="step-badge">Bước <span class="font-brand">1</span></span>
+              <p>Muốn gõ: <strong>私はコーヒーを飲みます。</strong> (Tôi uống cà phê.)</p>
+            </div>
+            <div class="step-box">
+              <span class="step-badge">Bước <span class="font-brand">2</span></span>
+              <p>Gõ <code class="font-brand">watashiha</code> → màn hình hiện <u>わたしは</u> → nhấn <kbd class="font-brand">Space</kbd> thành <strong>私は</strong> → nhấn <kbd class="font-brand">Enter</kbd>.</p>
+            </div>
+            <div class="step-box">
+              <span class="step-badge">Bước <span class="font-brand">3</span></span>
+              <p>Gõ <code class="font-brand">ko-hi-</code> → hiện <u>こーひー</u> → nhấn <kbd class="font-brand">F7</kbd> (hoặc <kbd class="font-brand">Space</kbd>) thành <strong>コーヒー</strong> → nhấn <kbd class="font-brand">Enter</kbd>.</p>
+            </div>
+            <div class="step-box">
+              <span class="step-badge">Bước <span class="font-brand">4</span></span>
+              <p>Gõ <code class="font-brand">wonomimasu.</code> → hiện <u>をのみます。</u> → nhấn <kbd class="font-brand">Space</kbd> thành <strong>を飲みます。</strong> → nhấn <kbd class="font-brand">Enter</kbd>.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- NỘI DUNG GÕ TRÊN ĐIỆN THOẠI -->
+      <div id="typing-mobile" class="typing-guide-panel">
+        <div class="info-banner-orange">
+          <strong>2 kiểu bàn phím trên điện thoại (<span class="font-brand">iOS &amp; Android</span>):</strong><br/>
+          <span class="font-brand">1)</span> <strong>Bàn phím 12 phím (<span class="font-brand">Kana Flick</span> - Phổ biến nhất tại Nhật):</strong> Gồm 10 ô hàng chữ (あ, か, さ, た, な, は, ま, や, ら, わ). Chạm hoặc vuốt 4 hướng để chọn nguyên âm.<br/>
+          <span class="font-brand">2)</span> <strong>Bàn phím <span class="font-brand">QWERTY (Romaji)</span>:</strong> Gõ y hệt bàn phím máy tính, chọn chữ <span class="font-brand">Kanji / Katakana</span> ở thanh gợi ý phía trên bàn phím.
+        </div>
+
+        <div class="guide-grid-2">
+          <article class="guide-card">
+            <h3><span class="font-brand">1.</span> Cách thao tác trên bàn phím 12 phím (<span class="font-brand">Flick Input</span>)</h3>
+            <p class="muted-text">Mỗi phím đại diện cho 1 hàng trong bảng <span class="font-brand">Hiragana</span>. Chạm giữ một phím sẽ bung ra 5 hướng tương ứng 5 nguyên âm <strong class="font-brand">A - I - U - E - O</strong>:</p>
+            <div class="flick-diagram">
+              <div class="flick-center-demo">
+                <div class="f-cell f-up">↑<br/><strong>う (<span class="font-brand">u</span>)</strong></div>
+                <div class="f-mid-row">
+                  <div class="f-cell f-left">←<br/><strong>い (<span class="font-brand">i</span>)</strong></div>
+                  <div class="f-cell f-core">Chạm<br/><strong>あ (<span class="font-brand">a</span>)</strong></div>
+                  <div class="f-cell f-right">→<br/><strong>え (<span class="font-brand">e</span>)</strong></div>
+                </div>
+                <div class="f-cell f-down">↓<br/><strong>お (<span class="font-brand">o</span>)</strong></div>
+              </div>
+              <ul class="flick-rules">
+                <li><strong>Chạm (<span class="font-brand">Tap</span>):</strong> Luôn ra chữ cột <strong class="font-brand">A</strong> (あ, か, さ, た, な, は, ま, や, ら, わ).</li>
+                <li><strong>Vuốt sang Trái (←):</strong> Luôn ra cột <strong class="font-brand">I</strong> (い, き, し, ち, に, ひ, み, り).</li>
+                <li><strong>Vuốt lên Trên (↑):</strong> Luôn ra cột <strong class="font-brand">U</strong> (う, く, す, つ, ぬ, ふ, む, ゆ, る, ん).</li>
+                <li><strong>Vuốt sang Phải (→):</strong> Luôn ra cột <strong class="font-brand">E</strong> (え, け, せ, て, ね, へ, め, れ).</li>
+                <li><strong>Vuốt xuống Dưới (↓):</strong> Luôn ra cột <strong class="font-brand">O</strong> (お, こ, そ, と, の, ほ, も, よ, ろ, を).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h3><span class="font-brand">2.</span> Các phím đặc biệt trên bàn phím 12 phím điện thoại</h3>
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Phím trên màn hình</th>
+                  <th>Cách bấm &amp; Chức năng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>゛゜ (<span class="font-brand">Dakuon</span> / Chữ nhỏ)</strong><br/><em>(Nằm dưới phím や / cạnh わ)</em></td>
+                  <td>
+                    • Gõ <code>か</code> rồi bấm phím <strong>゛゜</strong> 1 lần → biến thành <strong>が</strong>.<br/>
+                    • Gõ <code>は</code> rồi bấm <strong>゛゜</strong> 1 lần → <strong>ば</strong>; bấm lần 2 → <strong>ぱ</strong>.<br/>
+                    • Gõ <code>つ</code> rồi bấm <strong>゛゜</strong> → biến thành âm ngắt <strong>っ</strong>.<br/>
+                    • Gõ <code>や / ゆ / よ</code> rồi bấm <strong>゛゜</strong> → biến thành <strong>ゃ / ゅ / ょ</strong>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Phím わ (<span class="font-brand">Wa</span>)</strong></td>
+                  <td>
+                    • Chạm → <strong>わ</strong><br/>
+                    • Vuốt Trái (←) → <strong>を</strong><br/>
+                    • Vuốt Lên (↑) → <strong>ん</strong><br/>
+                    • Vuốt Phải (→) → <strong>ー</strong> (dấu trường âm)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Phím 、。?!</strong></td>
+                  <td>
+                    • Chạm → <strong>、</strong> (dấu phẩy Nhật)<br/>
+                    • Vuốt Trái (←) → <strong>。</strong> (dấu chấm Nhật)<br/>
+                    • Vuốt Lên (↑) → <strong>？</strong> · Vuốt Phải (→) → <strong>！</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Thanh gợi ý phía trên</strong></td>
+                  <td>Khi gõ xong cụm <span class="font-brand">Hiragana</span>, chạm trực tiếp vào từ <strong>Kanji</strong> hoặc <strong>Katakana</strong> hiện trên thanh gợi ý rồi bấm nút <strong>確定 (Chốt)</strong> hoặc <strong>改行 (<span class="font-brand">Enter</span>)</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LUYỆN TẬP & BỘ GÕ THỬ ROMAJI TRỰC TIẾP -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-hero">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="font-brand">PRACTICE STUDIO</span> · 練習スタジオ</p>
+          <h1>Bộ Gõ Thử <span class="font-brand">Romaji</span> &amp; Trắc Nghiệm Nhanh</h1>
+          <p class="lead">
+            Thực hành gõ <span class="font-brand">Romaji</span> chuyển đổi tự động sang <span class="font-brand">Hiragana / Katakana</span> ngay trên trình duyệt (không cần cài bộ gõ ngoài) và kiểm tra trí nhớ 3 bảng chữ cái.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-grid-2">
+        <!-- Bộ gõ mô phỏng Romaji -> Kana -->
+        <article class="guide-card">
+          <h3><span class="font-brand">1.</span> Bộ Gõ Thử <span class="font-brand">Romaji → Kana</span> Trực Tiếp</h3>
+          <p class="muted-text">Gõ thử các từ như <code class="font-brand">konnnichiwa</code>, <code class="font-brand">gakkou</code>, <code class="font-brand">arigatou</code>, <code class="font-brand">ko-hi-</code>:</p>
+          <div class="ime-box">
+            <label for="romajiSandbox">Nhập <span class="font-brand">Romaji</span> tại đây:</label>
+            <input type="text" id="romajiSandbox" placeholder="Ví dụ: watashiha nihongo wo benkyoushimasu" autocomplete="off" />
+            <div class="ime-outputs">
+              <div class="ime-out-card">
+                <span><span class="font-brand">Hiragana</span> (ひらがな)</span>
+                <div id="hiraOutput" class="jp-result">―</div>
+              </div>
+              <div class="ime-out-card">
+                <span><span class="font-brand">Katakana</span> (カタカナ)</span>
+                <div id="kataOutput" class="jp-result">―</div>
+              </div>
+            </div>
+            <div class="sample-chips">
+              <button type="button" class="chip-try font-brand" data-sample="konnnichiwa">konnnichiwa</button>
+              <button type="button" class="chip-try font-brand" data-sample="gakkou">gakkou</button>
+              <button type="button" class="chip-try font-brand" data-sample="arigatou">arigatou</button>
+              <button type="button" class="chip-try font-brand" data-sample="ko-hi-">ko-hi-</button>
+              <button type="button" class="chip-try font-brand" data-sample="shinkansen">shinkansen</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Trắc nghiệm nhanh -->
+        <article class="guide-card">
+          <h3><span class="font-brand">2.</span> Trắc Nghiệm Nhận Diện Chữ Cái</h3>
+          <div class="quiz-controls">
+            <select id="quizMode">
+              <option value="hiragana">Hiragana → Romaji</option>
+              <option value="katakana">Katakana → Romaji</option>
+              <option value="kanji">Kanji N5 → Nghĩa Việt</option>
+            </select>
+            <span class="quiz-score">Điểm: <strong id="quizScore" class="font-brand">0</strong> / <span id="quizTotal" class="font-brand">0</span></span>
+          </div>
+
+          <div class="quiz-stage">
+            <div id="quizPromptChar" class="quiz-char">あ</div>
+            <div id="quizSubHint" class="quiz-hint">Chọn phiên âm đúng</div>
+            <div id="quizOptions" class="quiz-options"></div>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal chi tiết ký tự -->
+  <div id="charModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close font-brand" type="button" aria-label="Đóng">✕</button>
+      <div class="modal-char-box">
+        <div id="modalChar" class="modal-big-char">あ</div>
+        <div id="modalBadge" class="modal-badge font-brand">HIRAGANA</div>
+      </div>
+      <div class="modal-details">
+        <h2 id="modalTitle">a</h2>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-actions">
+          <button id="modalSpeakBtn" class="btn-primary" type="button">🔊 Nghe phát âm</button>
+          <button id="modalMasterBtn" class="btn-outline" type="button">✓ Đánh dấu đã thuộc</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-slogan-lockup font-brand" aria-label="EX INSANIA SANITAS — 118 — EX FURORE LUCIDITAS">
+        <span class="slogan-left">EX INSANIA SANITAS</span>
+        <span class="slogan-monogram" aria-hidden="true">
+          <span class="mono-top">11</span>
+          <span class="mono-bottom">8</span>
+        </span>
+        <span class="slogan-right">EX FURORE LUCIDITAS</span>
+      </div>
+      <p class="footer-note font-brand">© 2026 eleventh8™</p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
