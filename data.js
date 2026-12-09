@@ -246,13 +246,13 @@ const NIHONGO_DATA = {
       { char: "チュ", ro: "chu", key: "chu + F7", flick: "ち+ゆ+゛゜" },
       { char: "チョ", ro: "cho", key: "cho + F7", flick: "ち+よ+゛゜" },
 
-      { char: "ティ", ro: "ti", key: "thi", flick: "て+い+゛゜" },
-      { char: "ディ", ro: "di", key: "dhi", flick: "で+い+゛゜" },
-      { char: "ファ", ro: "fa", key: "fa", flick: "ふ+あ+゛゜" },
+      { char: "ティ", ro: "ti", key: "thi + F7", flick: "て+い+゛゜" },
+      { char: "ディ", ro: "di", key: "dhi + F7", flick: "で+い+゛゜" },
+      { char: "ファ", ro: "fa", key: "fa + F7", flick: "ふ+あ+゛゜" },
 
-      { char: "フィ", ro: "fi", key: "fi", flick: "ふ+い+゛゜" },
-      { char: "フェ", ro: "fe", key: "fe", flick: "ふ+え+゛゜" },
-      { char: "フォ", ro: "fo", key: "fo", flick: "ふ+お+゛゜" },
+      { char: "フィ", ro: "fi", key: "fi + F7", flick: "ふ+い+゛゜" },
+      { char: "フェ", ro: "fe", key: "fe + F7", flick: "ふ+え+゛゜" },
+      { char: "フォ", ro: "fo", key: "fo + F7", flick: "ふ+お+゛゜" },
 
       { char: "ジャ", ro: "ja", key: "ja + F7", flick: "じ+や+゛゜" },
       { char: "ジュ", ro: "ju", key: "ju + F7", flick: "じ+ゆ+゛゜" },
@@ -260,84 +260,107 @@ const NIHONGO_DATA = {
     ]
   },
 
-  // 80 chữ Kanji N5 cốt lõi nhất
+  // 85 chữ Kanji cơ bản (N5), chia nhóm ở NIHONGO_DATA.kanjiGroups
   kanji: [
-    { char: "日", hv: "NHẬT", mean: "Mặt trời, ngày", on: "ニチ・ジツ", kun: "ひ・-か", key: "nichi / hi", ex: "日本 (にほん - Nhật Bản)" },
-    { char: "月", hv: "NGUYỆT", mean: "Mặt trăng, tháng", on: "ゲツ・ガツ", kun: "つき", key: "tsuki / gatsu", ex: "一月 (いちがつ - Tháng 1)" },
-    { char: "火", hv: "HỎA", mean: "Lửa", on: "カ", kun: "ひ", key: "hi / ka", ex: "火曜日 (かようび - Thứ Ba)" },
-    { char: "水", hv: "THỦY", mean: "Nước", on: "スイ", kun: "みず", key: "mizu / sui", ex: "水曜日 (すいようび - Thứ Tư)" },
-    { char: "木", hv: "MỘC", mean: "Cây, gỗ", on: "モク・ボク", kun: "き", key: "ki / moku", ex: "木曜日 (もくようび - Thứ Năm)" },
-    { char: "金", hv: "KIM", mean: "Vàng, tiền", on: "キン・コン", kun: "かね", key: "kane / kin", ex: "お金 (おかね - Tiền)" },
-    { char: "土", hv: "THỔ", mean: "Đất", on: "ド・ト", kun: "つち", key: "tsuchi / do", ex: "土曜日 (どようび - Thứ Bảy)" },
-    { char: "一", hv: "NHẤT", mean: "Số 1", on: "イチ", kun: "ひと-つ", key: "ichi", ex: "一つ (ひとつ - 1 cái)" },
-    { char: "二", hv: "NHỊ", mean: "Số 2", on: "ニ", kun: "ふた-つ", key: "ni", ex: "二つ (ふたつ - 2 cái)" },
-    { char: "三", hv: "TAM", mean: "Số 3", on: "サン", kun: "みっ-つ", key: "san", ex: "三つ (みっつ - 3 cái)" },
-    { char: "四", hv: "TỨ", mean: "Số 4", on: "シ", kun: "よん・よっ-つ", key: "yon / shi", ex: "四月 (しがつ - Tháng 4)" },
-    { char: "五", hv: "NGŨ", mean: "Số 5", on: "ゴ", kun: "いつ-つ", key: "go", ex: "五分 (ごふん - 5 phút)" },
-    { char: "六", hv: "LỤC", mean: "Số 6", on: "ロク", kun: "むっ-つ", key: "roku", ex: "六時 (ろくじ - 6 giờ)" },
-    { char: "七", hv: "THẤT", mean: "Số 7", on: "シチ", kun: "なな-つ", key: "nana / shichi", ex: "七月 (しちがつ - Tháng 7)" },
-    { char: "八", hv: "BÁT", mean: "Số 8", on: "ハチ", kun: "やっ-つ", key: "hachi", ex: "八百屋 (やおや - Cửa hàng rau)" },
-    { char: "九", hv: "CỬU", mean: "Số 9", on: "キュウ・ク", kun: "ここの-つ", key: "kyuu / ku", ex: "九時 (くじ - 9 giờ)" },
-    { char: "十", hv: "THẬP", mean: "Số 10", on: "ジュウ", kun: "とお", key: "juu", ex: "十分 (じゅっぷん - 10 phút)" },
-    { char: "百", hv: "BÁCH", mean: "Trăm (100)", on: "ヒャク", kun: "-", key: "hyaku", ex: "三百円 (さんびゃくえん - 300 yên)" },
-    { char: "千", hv: "THIÊN", mean: "Nghìn (1.000)", on: "セン", kun: "ち", key: "sen", ex: "千円 (せんえん - 1.000 yên)" },
-    { char: "万", hv: "VẠN", mean: "Mười nghìn (10.000)", on: "マン", kun: "-", key: "man", ex: "一万円 (いちまんえん - 10.000 yên)" },
-    { char: "円", hv: "VIÊN", mean: "Đồng Yên, hình tròn", on: "エン", kun: "まる-い", key: "en", ex: "百円 (ひゃくえん - 100 yên)" },
-    { char: "人", hv: "NHÂN", mean: "Người", on: "ジン・ニン", kun: "ひと", key: "hito / jin", ex: "日本人 (にほんじん - Người Nhật)" },
-    { char: "子", hv: "TỬ", mean: "Con, trẻ em", on: "シ・ス", kun: "こ", key: "ko", ex: "子ども (こども - Trẻ em)" },
-    { char: "女", hv: "NỮ", mean: "Phụ nữ, con gái", on: "ジョ", kun: "おんな", key: "onna", ex: "女の人 (おんなのひと - Phụ nữ)" },
-    { char: "男", hv: "NAM", mean: "Đàn ông, con trai", on: "ダン・ナン", kun: "おとこ", key: "otoko", ex: "男の人 (おとこのひと - Đàn ông)" },
-    { char: "父", hv: "PHỤ", mean: "Bố, cha", on: "フ", kun: "ちち", key: "chichi", ex: "お父さん (おとうさん - Bố)" },
-    { char: "母", hv: "MẪU", mean: "Mẹ", on: "ボ", kun: "はは", key: "haha", ex: "お母さん (おかあさん - Mẹ)" },
-    { char: "友", hv: "HỮU", mean: "Bạn bè", on: "ユウ", kun: "とも", key: "tomo", ex: "友達 (ともだち - Bạn bè)" },
-    { char: "山", hv: "SƠN", mean: "Núi", on: "サン", kun: "やま", key: "yama", ex: "富士山 (ふじさん - Núi Phú Sĩ)" },
-    { char: "川", hv: "XUYÊN", mean: "Sông", on: "セン", kun: "かわ", key: "kawa", ex: "川 (かわ - Con sông)" },
-    { char: "田", hv: "ĐIỀN", mean: "Ruộng lúa", on: "デン", kun: "た", key: "ta", ex: "田中さん (たなかさん - Anh Tanaka)" },
-    { char: "本", hv: "BẢN", mean: "Sách, gốc", on: "ホン", kun: "もと", key: "hon", ex: "本屋 (ほんや - Hiệu sách)" },
-    { char: "語", hv: "NGỮ", mean: "Ngôn ngữ, từ ngữ", on: "ゴ", kun: "かた-る", key: "go", ex: "日本語 (にほんご - Tiếng Nhật)" },
-    { char: "学", hv: "HỌC", mean: "Học tập", on: "ガク", kun: "まな-ぶ", key: "gaku", ex: "学生 (がくせい - Học sinh)" },
-    { char: "校", hv: "HIỆU", mean: "Trường học", on: "コウ", kun: "-", key: "kou", ex: "学校 (がっこう - Trường học)" },
-    { char: "先", hv: "TIÊN", mean: "Trước", on: "セン", kun: "さき", key: "saki / sen", ex: "先生 (せんせい - Giáo viên)" },
-    { char: "生", hv: "SINH", mean: "Sống, sinh ra", on: "セイ・ショウ", kun: "い-きる・う-まれる", key: "sei", ex: "誕生日 (たんじょうび - Sinh nhật)" },
-    { char: "年", hv: "NIÊN", mean: "Năm", on: "ネン", kun: "とし", key: "toshi / nen", ex: "今年 (ことし - Năm nay)" },
-    { char: "時", hv: "THỜI", mean: "Giờ, thời gian", on: "ジ", kun: "とき", key: "toki / ji", ex: "時間 (じかん - Thời gian)" },
-    { char: "分", hv: "PHÂN", mean: "Phút, chia, hiểu", on: "フン・ブン", kun: "わ-かる", key: "fun / wakaru", ex: "分かります (わかります - Hiểu)" },
-    { char: "今", hv: "KIM", mean: "Bây giờ, nay", on: "コン", kun: "いま", key: "ima", ex: "今日 (きょう - Hôm nay)" },
-    { char: "前", hv: "TIỀN", mean: "Phía trước", on: "ゼン", kun: "まえ", key: "mae", ex: "午前 (ごぜん - Buổi sáng AM)" },
-    { char: "後", hv: "HẬU", mean: "Phía sau", on: "ゴ・コウ", kun: "うし-ろ・あと", key: "ato / ushiro", ex: "午後 (ごご - Buổi chiều PM)" },
-    { char: "上", hv: "THƯỢNG", mean: "Phía trên", on: "ジョウ", kun: "うえ", key: "ue", ex: "上手 (じょうず - Giỏi)" },
-    { char: "下", hv: "HẠ", mean: "Phía dưới", on: "カ・ゲ", kun: "した", key: "shita", ex: "地下鉄 (ちかてつ - Tàu điện ngầm)" },
-    { char: "中", hv: "TRUNG", mean: "Bên trong, giữa", on: "チュウ", kun: "なか", key: "naka", ex: "中国 (ちゅうごく - Trung Quốc)" },
-    { char: "外", hv: "NGOẠI", mean: "Bên ngoài", on: "ガイ", kun: "そと", key: "soto", ex: "外国人 (がいこくじん - Người nước ngoài)" },
-    { char: "右", hv: "HỮU", mean: "Bên phải", on: "ウ・ユウ", kun: "みぎ", key: "migi", ex: "右手 (みぎて - Tay phải)" },
-    { char: "左", hv: "TẢ", mean: "Bên trái", on: "サ", kun: "ひだり", key: "hidari", ex: "左側 (ひだりがわ - Phía bên trái)" },
-    { char: "大", hv: "ĐẠI", mean: "To, lớn", on: "ダイ・タイ", kun: "おお-きい", key: "ookii / dai", ex: "大学 (だいがく - Đại học)" },
-    { char: "小", hv: "TIỂU", mean: "Nhỏ, bé", on: "ショウ", kun: "ちい-さい", key: "chiisai / shou", ex: "小学校 (しょうがっこう - Tiểu học)" },
-    { char: "高", hv: "CAO", mean: "Cao, đắt", on: "コウ", kun: "たか-い", key: "takai", ex: "高い (たかい - Cao / Đắt)" },
-    { char: "安", hv: "AN", mean: "Rẻ, bình an", on: "アン", kun: "やす-い", key: "yasui", ex: "安い (やすい - Rẻ)" },
-    { char: "新", hv: "TÂN", mean: "Mới", on: "シン", kun: "あたら-しい", key: "atarashii", ex: "新聞 (しんぶん - Báo)" },
-    { char: "古", hv: "CỔ", mean: "Cũ", on: "コ", kun: "ふる-い", key: "furui", ex: "古い (ふるい - Cũ)" },
-    { char: "行", hv: "HÀNH", mean: "Đi", on: "コウ・ギョウ", kun: "い-く", key: "iku", ex: "行きます (いきます - Đi)" },
-    { char: "来", hv: "LAI", mean: "Đến", on: "ライ", kun: "く-る", key: "kuru", ex: "来週 (らいしゅう - Tuần sau)" },
-    { char: "見", hv: "KIẾN", mean: "Nhìn, xem", on: "ケン", kun: "み-る", key: "miru", ex: "見ます (みます - Xem)" },
-    { char: "聞", hv: "VĂN", mean: "Nghe, hỏi", on: "ブン・モン", kun: "き-く", key: "kiku", ex: "聞きます (ききます - Nghe)" },
-    { char: "食", hv: "THỰC", mean: "Ăn", on: "ショク", kun: "た-べる", key: "taberu", ex: "食べ物 (たべもの - Đồ ăn)" },
-    { char: "飲", hv: "ẨM", mean: "Uống", on: "イン", kun: "の-む", key: "nomu", ex: "飲み物 (のみもの - Đồ uống)" },
-    { char: "書", hv: "THƯ", mean: "Viết", on: "ショ", kun: "か-く", key: "kaku", ex: "書きます (かきます - Viết)" },
-    { char: "読", hv: "ĐỘC", mean: "Đọc", on: "ドク", kun: "よ-む", key: "yomu", ex: "読書 (どくしょ - Đọc sách)" },
-    { char: "話", hv: "THOẠI", mean: "Nói chuyện", on: "ワ", kun: "はな-す", key: "hanasu", ex: "電話 (でんわ - Điện thoại)" },
-    { char: "買", hv: "MÃI", mean: "Mua", on: "バイ", kun: "か-う", key: "kau", ex: "買い物 (かいもの - Mua sắm)" },
-    { char: "駅", hv: "DỊCH", mean: "Nhà ga", on: "エキ", kun: "-", key: "eki", ex: "東京駅 (とうきょうえき - Ga Tokyo)" },
-    { char: "電", hv: "ĐIỆN", mean: "Điện", on: "デン", kun: "-", key: "den", ex: "電車 (でんしゃ - Tàu điện)" },
-    { char: "車", hv: "XA", mean: "Xe cộ", on: "シャ", kun: "くるま", key: "kuruma", ex: "自動車 (じどうしゃ - Ô tô)" },
-    { char: "店", hv: "ĐIẾM", mean: "Cửa hàng", on: "テン", kun: "みせ", key: "mise", ex: "喫茶店 (きっさてん - Quán cà phê)" },
-    { char: "国", hv: "QUỐC", mean: "Đất nước", on: "コク", kun: "くに", key: "kuni", ex: "外国 (がいこく - Nước ngoài)" },
-    { char: "気", hv: "KHÍ", mean: "Tinh thần, không khí", on: "キ・ケ", kun: "-", key: "ki", ex: "元気 (げんき - Khỏe mạnh)" },
-    { char: "天", hv: "THIÊN", mean: "Trời", on: "テン", kun: "あめ", key: "ten", ex: "天気 (てんき - Thời tiết)" }
+    { char: "日", mean: "Mặt trời, ngày", on: "ニチ・ジツ", kun: "ひ・-か", key: "nichi / hi", ex: "日本 (にほん - Nhật Bản)" },
+    { char: "月", mean: "Mặt trăng, tháng", on: "ゲツ・ガツ", kun: "つき", key: "tsuki / gatsu", ex: "一月 (いちがつ - Tháng 1)" },
+    { char: "火", mean: "Lửa", on: "カ", kun: "ひ", key: "hi / ka", ex: "火曜日 (かようび - Thứ Ba)" },
+    { char: "水", mean: "Nước", on: "スイ", kun: "みず", key: "mizu / sui", ex: "水曜日 (すいようび - Thứ Tư)" },
+    { char: "木", mean: "Cây, gỗ", on: "モク・ボク", kun: "き", key: "ki / moku", ex: "木曜日 (もくようび - Thứ Năm)" },
+    { char: "金", mean: "Vàng, tiền", on: "キン・コン", kun: "かね", key: "kane / kin", ex: "お金 (おかね - Tiền)" },
+    { char: "土", mean: "Đất", on: "ド・ト", kun: "つち", key: "tsuchi / do", ex: "土曜日 (どようび - Thứ Bảy)" },
+    { char: "一", mean: "Số 1", on: "イチ", kun: "ひと-つ", key: "ichi", ex: "一つ (ひとつ - 1 cái)" },
+    { char: "二", mean: "Số 2", on: "ニ", kun: "ふた-つ", key: "ni", ex: "二つ (ふたつ - 2 cái)" },
+    { char: "三", mean: "Số 3", on: "サン", kun: "みっ-つ", key: "san", ex: "三つ (みっつ - 3 cái)" },
+    { char: "四", mean: "Số 4", on: "シ", kun: "よん・よっ-つ", key: "yon / shi", ex: "四月 (しがつ - Tháng 4)" },
+    { char: "五", mean: "Số 5", on: "ゴ", kun: "いつ-つ", key: "go", ex: "五分 (ごふん - 5 phút)" },
+    { char: "六", mean: "Số 6", on: "ロク", kun: "むっ-つ", key: "roku", ex: "六時 (ろくじ - 6 giờ)" },
+    { char: "七", mean: "Số 7", on: "シチ", kun: "なな-つ", key: "nana / shichi", ex: "七月 (しちがつ - Tháng 7)" },
+    { char: "八", mean: "Số 8", on: "ハチ", kun: "やっ-つ", key: "hachi", ex: "八百屋 (やおや - Cửa hàng rau)" },
+    { char: "九", mean: "Số 9", on: "キュウ・ク", kun: "ここの-つ", key: "kyuu / ku", ex: "九時 (くじ - 9 giờ)" },
+    { char: "十", mean: "Số 10", on: "ジュウ", kun: "とお", key: "juu", ex: "十分 (じゅっぷん - 10 phút)" },
+    { char: "百", mean: "Trăm (100)", on: "ヒャク", kun: "-", key: "hyaku", ex: "三百円 (さんびゃくえん - 300 yên)" },
+    { char: "千", mean: "Nghìn (1.000)", on: "セン", kun: "ち", key: "sen", ex: "千円 (せんえん - 1.000 yên)" },
+    { char: "万", mean: "Mười nghìn (10.000)", on: "マン", kun: "-", key: "man", ex: "一万円 (いちまんえん - 10.000 yên)" },
+    { char: "円", mean: "Đồng Yên, hình tròn", on: "エン", kun: "まる-い", key: "en", ex: "百円 (ひゃくえん - 100 yên)" },
+    { char: "人", mean: "Người", on: "ジン・ニン", kun: "ひと", key: "hito / jin", ex: "日本人 (にほんじん - Người Nhật)" },
+    { char: "子", mean: "Con, trẻ em", on: "シ・ス", kun: "こ", key: "ko", ex: "子ども (こども - Trẻ em)" },
+    { char: "女", mean: "Phụ nữ, con gái", on: "ジョ", kun: "おんな", key: "onna", ex: "女の人 (おんなのひと - Phụ nữ)" },
+    { char: "男", mean: "Đàn ông, con trai", on: "ダン・ナン", kun: "おとこ", key: "otoko", ex: "男の人 (おとこのひと - Đàn ông)" },
+    { char: "父", mean: "Bố, cha", on: "フ", kun: "ちち", key: "chichi", ex: "お父さん (おとうさん - Bố)" },
+    { char: "母", mean: "Mẹ", on: "ボ", kun: "はは", key: "haha", ex: "お母さん (おかあさん - Mẹ)" },
+    { char: "友", mean: "Bạn bè", on: "ユウ", kun: "とも", key: "tomo", ex: "友達 (ともだち - Bạn bè)" },
+    { char: "山", mean: "Núi", on: "サン", kun: "やま", key: "yama", ex: "富士山 (ふじさん - Núi Phú Sĩ)" },
+    { char: "川", mean: "Sông", on: "セン", kun: "かわ", key: "kawa", ex: "川 (かわ - Con sông)" },
+    { char: "田", mean: "Ruộng lúa", on: "デン", kun: "た", key: "ta", ex: "田中さん (たなかさん - Anh Tanaka)" },
+    { char: "本", mean: "Sách, gốc", on: "ホン", kun: "もと", key: "hon", ex: "本屋 (ほんや - Hiệu sách)" },
+    { char: "語", mean: "Ngôn ngữ, từ ngữ", on: "ゴ", kun: "かた-る", key: "go", ex: "日本語 (にほんご - Tiếng Nhật)" },
+    { char: "学", mean: "Học tập", on: "ガク", kun: "まな-ぶ", key: "gaku", ex: "学生 (がくせい - Học sinh)" },
+    { char: "校", mean: "Trường học", on: "コウ", kun: "-", key: "kou", ex: "学校 (がっこう - Trường học)" },
+    { char: "先", mean: "Trước", on: "セン", kun: "さき", key: "saki / sen", ex: "先生 (せんせい - Giáo viên)" },
+    { char: "生", mean: "Sống, sinh ra", on: "セイ・ショウ", kun: "い-きる・う-まれる", key: "sei", ex: "誕生日 (たんじょうび - Sinh nhật)" },
+    { char: "年", mean: "Năm", on: "ネン", kun: "とし", key: "toshi / nen", ex: "今年 (ことし - Năm nay)" },
+    { char: "時", mean: "Giờ, thời gian", on: "ジ", kun: "とき", key: "toki / ji", ex: "時間 (じかん - Thời gian)" },
+    { char: "分", mean: "Phút, chia, hiểu", on: "フン・ブン", kun: "わ-かる", key: "fun / wakaru", ex: "分かります (わかります - Hiểu)" },
+    { char: "今", mean: "Bây giờ, nay", on: "コン", kun: "いま", key: "ima", ex: "今日 (きょう - Hôm nay)" },
+    { char: "前", mean: "Phía trước", on: "ゼン", kun: "まえ", key: "mae", ex: "午前 (ごぜん - Buổi sáng AM)" },
+    { char: "後", mean: "Phía sau", on: "ゴ・コウ", kun: "うし-ろ・あと", key: "ato / ushiro", ex: "午後 (ごご - Buổi chiều PM)" },
+    { char: "上", mean: "Phía trên", on: "ジョウ", kun: "うえ", key: "ue", ex: "上手 (じょうず - Giỏi)" },
+    { char: "下", mean: "Phía dưới", on: "カ・ゲ", kun: "した", key: "shita", ex: "地下鉄 (ちかてつ - Tàu điện ngầm)" },
+    { char: "中", mean: "Bên trong, giữa", on: "チュウ", kun: "なか", key: "naka", ex: "中国 (ちゅうごく - Trung Quốc)" },
+    { char: "外", mean: "Bên ngoài", on: "ガイ", kun: "そと", key: "soto", ex: "外国人 (がいこくじん - Người nước ngoài)" },
+    { char: "右", mean: "Bên phải", on: "ウ・ユウ", kun: "みぎ", key: "migi", ex: "右手 (みぎて - Tay phải)" },
+    { char: "左", mean: "Bên trái", on: "サ", kun: "ひだり", key: "hidari", ex: "左側 (ひだりがわ - Phía bên trái)" },
+    { char: "大", mean: "To, lớn", on: "ダイ・タイ", kun: "おお-きい", key: "ookii / dai", ex: "大学 (だいがく - Đại học)" },
+    { char: "小", mean: "Nhỏ, bé", on: "ショウ", kun: "ちい-さい", key: "chiisai / shou", ex: "小学校 (しょうがっこう - Tiểu học)" },
+    { char: "高", mean: "Cao, đắt", on: "コウ", kun: "たか-い", key: "takai", ex: "高い (たかい - Cao / Đắt)" },
+    { char: "安", mean: "Rẻ, bình an", on: "アン", kun: "やす-い", key: "yasui", ex: "安い (やすい - Rẻ)" },
+    { char: "新", mean: "Mới", on: "シン", kun: "あたら-しい", key: "atarashii", ex: "新聞 (しんぶん - Báo)" },
+    { char: "古", mean: "Cũ", on: "コ", kun: "ふる-い", key: "furui", ex: "古い (ふるい - Cũ)" },
+    { char: "行", mean: "Đi", on: "コウ・ギョウ", kun: "い-く", key: "iku", ex: "行きます (いきます - Đi)" },
+    { char: "来", mean: "Đến", on: "ライ", kun: "く-る", key: "kuru", ex: "来週 (らいしゅう - Tuần sau)" },
+    { char: "見", mean: "Nhìn, xem", on: "ケン", kun: "み-る", key: "miru", ex: "見ます (みます - Xem)" },
+    { char: "聞", mean: "Nghe, hỏi", on: "ブン・モン", kun: "き-く", key: "kiku", ex: "聞きます (ききます - Nghe)" },
+    { char: "食", mean: "Ăn", on: "ショク", kun: "た-べる", key: "taberu", ex: "食べ物 (たべもの - Đồ ăn)" },
+    { char: "飲", mean: "Uống", on: "イン", kun: "の-む", key: "nomu", ex: "飲み物 (のみもの - Đồ uống)" },
+    { char: "書", mean: "Viết", on: "ショ", kun: "か-く", key: "kaku", ex: "書きます (かきます - Viết)" },
+    { char: "読", mean: "Đọc", on: "ドク", kun: "よ-む", key: "yomu", ex: "読書 (どくしょ - Đọc sách)" },
+    { char: "話", mean: "Nói chuyện", on: "ワ", kun: "はな-す", key: "hanasu", ex: "電話 (でんわ - Điện thoại)" },
+    { char: "買", mean: "Mua", on: "バイ", kun: "か-う", key: "kau", ex: "買い物 (かいもの - Mua sắm)" },
+    { char: "駅", mean: "Nhà ga", on: "エキ", kun: "-", key: "eki", ex: "東京駅 (とうきょうえき - Ga Tokyo)" },
+    { char: "電", mean: "Điện", on: "デン", kun: "-", key: "den", ex: "電車 (でんしゃ - Tàu điện)" },
+    { char: "車", mean: "Xe cộ", on: "シャ", kun: "くるま", key: "kuruma", ex: "自動車 (じどうしゃ - Ô tô)" },
+    { char: "店", mean: "Cửa hàng", on: "テン", kun: "みせ", key: "mise", ex: "喫茶店 (きっさてん - Quán cà phê)" },
+    { char: "国", mean: "Đất nước", on: "コク", kun: "くに", key: "kuni", ex: "外国 (がいこく - Nước ngoài)" },
+    { char: "気", mean: "Tinh thần, không khí", on: "キ・ケ", kun: "-", key: "ki", ex: "元気 (げんき - Khỏe mạnh)" },
+    { char: "天", mean: "Trời", on: "テン", kun: "あめ", key: "ten", ex: "天気 (てんき - Thời tiết)" },
+    { char: "曜", mean: "Thứ (trong tuần)", on: "ヨウ", kun: "-", key: "you", ex: "日曜日 (にちようび - Chủ nhật)" },
+    { char: "午", mean: "Trưa, giữa ngày", on: "ゴ", kun: "-", key: "go", ex: "午前 (ごぜん - Buổi sáng AM)" },
+    { char: "半", mean: "Một nửa", on: "ハン", kun: "なか-ば", key: "han", ex: "六時半 (ろくじはん - 6 giờ rưỡi)" },
+    { char: "毎", mean: "Mỗi, hằng", on: "マイ", kun: "-", key: "mai", ex: "毎日 (まいにち - Mỗi ngày)" },
+    { char: "間", mean: "Khoảng, giữa", on: "カン・ケン", kun: "あいだ・ま", key: "kan / aida", ex: "時間 (じかん - Thời gian)" },
+    { char: "週", mean: "Tuần", on: "シュウ", kun: "-", key: "shuu", ex: "来週 (らいしゅう - Tuần sau)" },
+    { char: "私", mean: "Tôi, riêng tư", on: "シ", kun: "わたし", key: "watashi", ex: "私 (わたし - Tôi)" },
+    { char: "休", mean: "Nghỉ ngơi", on: "キュウ", kun: "やす-む", key: "yasumu", ex: "休み (やすみ - Ngày nghỉ)" },
+    { char: "会", mean: "Gặp, hội", on: "カイ・エ", kun: "あ-う", key: "kai / au", ex: "会社 (かいしゃ - Công ty)" },
+    { char: "社", mean: "Công ty, đền thờ", on: "シャ", kun: "やしろ", key: "sha", ex: "会社 (かいしゃ - Công ty)" },
+    { char: "出", mean: "Ra, xuất", on: "シュツ", kun: "で-る・だ-す", key: "deru / shutsu", ex: "出口 (でぐち - Lối ra)" },
+    { char: "入", mean: "Vào", on: "ニュウ", kun: "い-る・はい-る", key: "hairu / nyuu", ex: "入口 (いりぐち - Lối vào)" },
+    { char: "雨", mean: "Mưa", on: "ウ", kun: "あめ", key: "ame", ex: "雨 (あめ - Mưa)" }
   ],
 
   // Tổng hợp ngữ pháp N5 - N4
   grammar: [
+    { cat: "basic", tag: "Nền tảng", pattern: "N は N じゃありません / でした", meaning: "Phủ định & quá khứ của です", usage: "Phủ định: じゃありません (trang trọng: ではありません). Quá khứ: でした; phủ định quá khứ: じゃありませんでした.", jp: "私は学生じゃありません。", ro: "Watashi wa gakusei ja arimasen.", vi: "Tôi không phải là học sinh." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Vます → ません / ました / ませんでした", meaning: "Động từ lịch sự: phủ định, quá khứ", usage: "Bỏ ます thêm ません (phủ định), ました (quá khứ), ませんでした (phủ định quá khứ). Hiện tại và tương lai đều dùng ます.", jp: "昨日は何も食べませんでした。", ro: "Kinou wa nani mo tabemasen deshita.", vi: "Hôm qua tôi không ăn gì cả." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Thể て (Vて)", meaning: "Dạng nối, nền tảng của ください / ています / てもいい", usage: "Nhóm I: い・ち・り → って; み・び・に → んで; き → いて; ぎ → いで; し → して (ngoại lệ 行く → 行って). Nhóm II: bỏ る + て. Nhóm III: する → して, 来る → 来て.", jp: "朝ご飯を食べて、学校へ行きます。", ro: "Asagohan o tabete, gakkou e ikimasu.", vi: "Tôi ăn sáng rồi đi học." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Vてください", meaning: "Xin hãy làm V", usage: "Thể て + ください: yêu cầu lịch sự. Phủ định: Vないでください.", jp: "ここに名前を書いてください。", ro: "Koko ni namae o kaite kudasai.", vi: "Hãy viết tên vào đây." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Thể ない (Vない)", meaning: "Phủ định dạng thường", usage: "Nhóm I: đổi âm cuối hàng い → あ (書き→書か; riêng う → わ: 買い→買わ) + ない. Nhóm II: bỏ る + ない. する → しない, 来る → こない.", jp: "私は肉を食べない。", ro: "Watashi wa niku o tabenai.", vi: "Tôi không ăn thịt." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Aい → くない / かった; Aな → じゃない / だった", meaning: "Phủ định & quá khứ của tính từ", usage: "Aい: bỏ い + くないです / かったです / くなかったです (ngoại lệ いい → よくない). Aな: じゃありません / でした.", jp: "この本は高くないです。", ro: "Kono hon wa takakunai desu.", vi: "Quyển sách này không đắt." },
+    { cat: "basic", tag: "Nền tảng", pattern: "これ / それ / あれ / どれ; ここ / そこ / あそこ", meaning: "Đại từ chỉ thị: vật & nơi chốn", usage: "これ gần người nói, それ gần người nghe, あれ xa cả hai, どれ là câu hỏi. Tương tự ここ / そこ / あそこ / どこ (nơi chốn) và この / その / あの + N.", jp: "あれは駅です。", ro: "Are wa eki desu.", vi: "Kia là nhà ga." },
+    { cat: "basic", tag: "Nền tảng", pattern: "S か / S よ / S ね", meaning: "Trợ từ cuối câu", usage: "か biến câu thành câu hỏi; ね tìm sự đồng tình; よ nhấn mạnh thông tin người nghe chưa biết.", jp: "いい天気ですね。", ro: "Ii tenki desu ne.", vi: "Thời tiết đẹp nhỉ." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Vたり、Vたりします", meaning: "Lúc thì V1, lúc thì V2 (liệt kê hành động tiêu biểu)", usage: "Thể た + り, câu kết thúc bằng します. Dùng khi chỉ nêu vài hành động trong nhiều hành động.", jp: "日曜日は本を読んだり、映画を見たりします。", ro: "Nichiyoubi wa hon o yondari, eiga o mitari shimasu.", vi: "Chủ nhật tôi lúc đọc sách, lúc xem phim." },
+    { cat: "basic", tag: "Nền tảng", pattern: "Vる + と、〜", meaning: "Hễ V thì (kết quả tất yếu, thường dùng khi chỉ đường)", usage: "Thể từ điển + と. Vế sau diễn tả kết quả tự nhiên, không dùng ý chí hay mệnh lệnh.", jp: "春になると、暖かくなります。", ro: "Haru ni naru to, atatakaku narimasu.", vi: "Hễ sang xuân thì trời ấm lên." },
     {
       cat: "particle",
       tag: "Trợ từ",
@@ -365,7 +388,7 @@ const NIHONGO_DATA = {
       meaning: "Làm hành động V lên đối tượng N",
       usage: "Trợ từ を (gõ 'wo', đọc là 'o') đứng sau tân ngữ trực tiếp chịu tác động của động từ.",
       jp: "毎日日本語を勉強します。",
-      ro: "Mainichi nihongo wo benkyou shimasu.",
+      ro: "Mainichi nihongo o benkyou shimasu.",
       vi: "Mỗi ngày tôi đều học tiếng Nhật."
     },
     {
@@ -385,7 +408,7 @@ const NIHONGO_DATA = {
       meaning: "Làm hành động V tại địa điểm",
       usage: "Trợ từ で chỉ nơi diễn ra hành động (khác với に chỉ nơi tồn tại).",
       jp: "図書館で本を読みます。",
-      ro: "Toshokan de hon wo yomimasu.",
+      ro: "Toshokan de hon o yomimasu.",
       vi: "Tôi đọc sách ở thư viện."
     },
     {
@@ -415,7 +438,7 @@ const NIHONGO_DATA = {
       meaning: "Làm gì cùng với ai",
       usage: "Trợ từ と nối danh từ chỉ người cùng thực hiện hành động.",
       jp: "友達と映画を見ました。",
-      ro: "Tomodachi to eiga wo mimashita.",
+      ro: "Tomodachi to eiga o mimashita.",
       vi: "Tôi đã xem phim cùng với bạn."
     },
     {
@@ -465,7 +488,7 @@ const NIHONGO_DATA = {
       meaning: "Cùng làm V nhé / Anh chị làm V cùng tôi không?",
       usage: "Vませんか lịch sự hơn để rủ rê, mời mọc; Vましょう dùng để đề nghị cùng hành động.",
       jp: "一緒に昼ご飯を食べませんか。",
-      ro: "Issho ni hirugohan wo tabemasen ka.",
+      ro: "Issho ni hirugohan o tabemasen ka.",
       vi: "Bạn có muốn ăn trưa cùng tôi không?"
     },
     {
@@ -490,8 +513,8 @@ const NIHONGO_DATA = {
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
-      pattern: "Vています (Thể て + います)",
+      tag: "Chia thể",
+      pattern: "Vています / Vている (Thể て + います)",
       meaning: "Đang làm V / Trạng thái kéo dài",
       usage: "Diễn tả hành động đang diễn ra tại thời điểm nói hoặc nghề nghiệp, tình trạng cư trú.",
       jp: "今、雨が降っています。",
@@ -500,17 +523,17 @@ const NIHONGO_DATA = {
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Vてもいいです (Thể て + もいいです)",
       meaning: "Được phép làm V",
       usage: "Dùng để xin phép (Vてもいいですか) hoặc cho phép ai đó làm gì.",
       jp: "ここで写真を撮ってもいいですか。",
-      ro: "Koko de shashin wo totte mo ii desu ka.",
+      ro: "Koko de shashin o totte mo ii desu ka.",
       vi: "Tôi chụp ảnh ở đây có được không?"
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Vてはいけません (Thể て + はいけません)",
       meaning: "Không được phép / Cấm làm V",
       usage: "Diễn tả quy định, sự cấm đoán.",
@@ -520,7 +543,7 @@ const NIHONGO_DATA = {
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Vたことがあります (Thể た + ことがあります)",
       meaning: "Đã từng làm V",
       usage: "Kể về trải nghiệm, kinh nghiệm trong quá khứ.",
@@ -530,17 +553,17 @@ const NIHONGO_DATA = {
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Vなければなりません (Thể ない bỏ い + ければなりません)",
       meaning: "Phải làm V",
       usage: "Biểu thị nghĩa vụ hoặc việc bắt buộc phải thực hiện.",
       jp: "毎日薬を飲まなければなりません。",
-      ro: "Mainichi kusuri wo nomanakereba narimasen.",
+      ro: "Mainichi kusuri o nomanakereba narimasen.",
       vi: "Mỗi ngày tôi đều phải uống thuốc."
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể · N4",
       pattern: "Thể thông thường + と思います",
       meaning: "Tôi nghĩ rằng 〜",
       usage: "Đưa ra ý kiến, phỏng đoán cá nhân. Động từ/Tính từ trước と chia về thể ngắn (Plain form).",
@@ -550,7 +573,7 @@ const NIHONGO_DATA = {
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Mệnh đề 1 から、Mệnh đề 2",
       meaning: "Vì Mệnh đề 1 nên Mệnh đề 2",
       usage: "から đứng ngay sau nguyên nhân, lý do.",
@@ -560,22 +583,22 @@ const NIHONGO_DATA = {
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Vる前に / Vた後で",
       meaning: "Trước khi làm V / Sau khi làm V",
       usage: "Trước 前に luôn dùng động từ nguyên thể (Vる); trước 後で luôn dùng thể quá khứ (Vた).",
       jp: "寝る前に、歯を磨きます。",
-      ro: "Neru mae ni, ha wo migakimasu.",
+      ro: "Neru mae ni, ha o migakimasu.",
       vi: "Trước khi ngủ, tôi đánh răng."
     },
     {
       cat: "conjugation",
-      tag: "Chia thể & N4",
+      tag: "Chia thể",
       pattern: "Vることができます (Thể từ điển + ことができます)",
       meaning: "Có thể làm V",
       usage: "Diễn tả khả năng hoặc điều kiện cho phép thực hiện hành động.",
       jp: "私は漢字を読むことができます。",
-      ro: "Watashi wa kanji wo yomu koto ga dekimasu.",
+      ro: "Watashi wa kanji o yomu koto ga dekimasu.",
       vi: "Tôi có thể đọc được chữ Kanji."
     }
   ],
@@ -599,7 +622,7 @@ const NIHONGO_DATA = {
     {
       topic: "intro",
       jp: "趣味は写真を撮ることと読書です。",
-      ro: "Shumi wa shashin wo toru koto to dokusho desu.",
+      ro: "Shumi wa shashin o toru koto to dokusho desu.",
       vi: "Sở thích của tôi là chụp ảnh và đọc sách.",
       tokens: [
         { w: "趣味 (しゅみ)", desc: "Sở thích" },
@@ -611,11 +634,12 @@ const NIHONGO_DATA = {
     {
       topic: "daily",
       jp: "毎朝6時半に起きて、コーヒーを飲みます。",
-      ro: "Maiasa roku-ji han ni okite, koohii wo nomimasu.",
+      ro: "Maiasa roku-ji han ni okite, koohii o nomimasu.",
       vi: "Mỗi sáng tôi dậy lúc 6 rưỡi và uống cà phê.",
       tokens: [
         { w: "毎朝 (まいあさ)", desc: "Mỗi sáng" },
         { w: "6時半に", desc: "Vào lúc 6:30 (に chỉ mốc giờ)" },
+        { w: "コーヒー", desc: "Cà phê" },
         { w: "起きて", desc: "Thức dậy (Thể て nối hành động)" },
         { w: "を", desc: "Trợ từ tân ngữ trực tiếp" },
         { w: "飲みます", desc: "Uống" }
@@ -624,7 +648,7 @@ const NIHONGO_DATA = {
     {
       topic: "daily",
       jp: "週末は家でゆっくり休んだり、映画を見たりします。",
-      ro: "Shuumatsu wa ie de yukkuri yasundari, eiga wo mitari shimasu.",
+      ro: "Shuumatsu wa ie de yukkuri yasundari, eiga o mitari shimasu.",
       vi: "Cuối tuần tôi nghỉ ngơi thư giãn ở nhà, xem phim, v.v.",
       tokens: [
         { w: "週末 (しゅうまつ)", desc: "Cuối tuần" },
@@ -647,7 +671,7 @@ const NIHONGO_DATA = {
     {
       topic: "shopping",
       jp: "メニューを見せてください。水を二つお願いします。",
-      ro: "Menyuu wo misete kudasai. Mizu wo futatsu onegai shimasu.",
+      ro: "Menyuu o misete kudasai. Mizu o futatsu onegai shimasu.",
       vi: "Vui lòng cho tôi xem thực đơn. Cho tôi gọi 2 ly nước ạ.",
       tokens: [
         { w: "見せてください", desc: "Hãy cho xem (Vて + ください)" },
@@ -671,7 +695,7 @@ const NIHONGO_DATA = {
     {
       topic: "travel",
       jp: "次の角を右に曲がると、左側に銀行があります。",
-      ro: "Tsugi no kado wo migi ni magaru to, hidarigawa ni ginkou ga arimasu.",
+      ro: "Tsugi no kado o migi ni magaru to, hidarigawa ni ginkou ga arimasu.",
       vi: "Hễ rẽ phải ở góc đường tiếp theo thì sẽ thấy ngân hàng ở bên tay trái.",
       tokens: [
         { w: "次の角を", desc: "Góc đường tiếp theo (を chỉ điểm đi qua)" },
@@ -683,7 +707,7 @@ const NIHONGO_DATA = {
     {
       topic: "work",
       jp: "日本語のキーボードで漢字を入力するのはとても便利です。",
-      ro: "Nihongo no kiiboodo de kanji wo nyuuryoku suru no wa totemo benri desu.",
+      ro: "Nihongo no kiiboodo de kanji o nyuuryoku suru no wa totemo benri desu.",
       vi: "Việc nhập chữ Kanji bằng bàn phím tiếng Nhật rất tiện lợi.",
       tokens: [
         { w: "キーボードで", desc: "Bằng bàn phím (で chỉ công cụ)" },
@@ -694,7 +718,7 @@ const NIHONGO_DATA = {
     {
       topic: "work",
       jp: "会議は午後3時から始まりますから、資料を準備しましょう。",
-      ro: "Kaigi wa gogo san-ji kara hajimarimasu kara, shiryou wo junbi shimashou.",
+      ro: "Kaigi wa gogo san-ji kara hajimarimasu kara, shiryou o junbi shimashou.",
       vi: "Vì cuộc họp bắt đầu từ 3 giờ chiều nên chúng ta hãy chuẩn bị tài liệu nhé.",
       tokens: [
         { w: "会議 (かいぎ)", desc: "Cuộc họp" },
@@ -705,3 +729,30 @@ const NIHONGO_DATA = {
     }
   ]
 };
+
+// ---- v7: bổ sung dữ liệu
+(function () {
+  const D = NIHONGO_DATA, toK = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  const have = new Set(D.katakana.yoon.map((x) => x.char));
+  D.hiragana.yoon.forEach((x) => { const c = toK(x.char); if (!have.has(c)) D.katakana.yoon.push({ ...x, char: c, key: x.key.split(' / ')[0] + ' + F7' }); });
+  const kana = ['はじめまして。わたしはミンです。ベトナムからきました。','しゅみはしゃしんをとることとどくしょです。','まいあさろくじはんにおきて、コーヒーをのみます。','しゅうまつはいえでゆっくりやすんだり、えいがをみたりします。','すみません、このシャツはいくらですか。','メニューをみせてください。みずをふたつおねがいします。','とうきょうえきまでどうやっていきますか。','つぎのかどをみぎにまがると、ひだりがわにぎんこうがあります。','にほんごのキーボードでかんじをにゅうりょくするのはとてもべんりです。','かいぎはごごさんじからはじまりますから、しりょうをじゅんびしましょう。'];
+  D.sentences.forEach((s, i) => { s.kana = kana[i]; });
+  D.kanjiGroups = [
+    { id: 'num', title: 'Số đếm & tiền', chars: '一二三四五六七八九十百千万円' },
+    { id: 'time', title: 'Ngày giờ', chars: '日月火水木金土曜年時分半午前後今毎間週' },
+    { id: 'people', title: 'Người & gia đình', chars: '人子女男父母友私先生' },
+    { id: 'place', title: 'Nơi chốn & phương hướng', chars: '山川田上下中外左右国' },
+    { id: 'adj', title: 'Tính từ', chars: '大小高安新古' },
+    { id: 'verb', title: 'Động từ', chars: '行来見聞食飲書読話買出入休' },
+    { id: 'life', title: 'Đời sống', chars: '学校語本駅電車店会社気天雨' }
+  ];
+  D.vocab = [
+    { id: 'num', title: 'Số đếm & tiền', items: [['百円','ひゃくえん','100 yên'],['千円','せんえん','1.000 yên'],['三百円','さんびゃくえん','300 yên'],['一万円','いちまんえん','10.000 yên'],['六千円','ろくせんえん','6.000 yên'],['二つ','ふたつ','2 cái'],['五人','ごにん','5 người'],['十分','じゅっぷん','10 phút']] },
+    { id: 'time', title: 'Ngày giờ', items: [['今日','きょう','hôm nay'],['毎日','まいにち','mỗi ngày'],['毎週','まいしゅう','mỗi tuần'],['来週','らいしゅう','tuần sau'],['今年','ことし','năm nay'],['午前','ごぜん','buổi sáng (AM)'],['午後','ごご','buổi chiều (PM)'],['時間','じかん','thời gian'],['六時半','ろくじはん','6 giờ rưỡi'],['月曜日','げつようび','thứ Hai'],['土曜日','どようび','thứ Bảy'],['日曜日','にちようび','Chủ nhật']] },
+    { id: 'people', title: 'Người & gia đình', items: [['私','わたし','tôi'],['友達','ともだち','bạn bè'],['先生','せんせい','giáo viên'],['男の人','おとこのひと','người đàn ông'],['女の人','おんなのひと','người phụ nữ'],['子ども','こども','trẻ em'],['お父さん','おとうさん','bố (của người khác)'],['お母さん','おかあさん','mẹ (của người khác)'],['日本人','にほんじん','người Nhật']] },
+    { id: 'place', title: 'Nơi chốn & phương hướng', items: [['国','くに','đất nước'],['外国','がいこく','nước ngoài'],['山','やま','núi'],['川','かわ','sông'],['右','みぎ','bên phải'],['左','ひだり','bên trái'],['上','うえ','phía trên'],['下','した','phía dưới'],['中','なか','bên trong'],['外','そと','bên ngoài']] },
+    { id: 'adj', title: 'Tính từ', items: [['大きい','おおきい','to, lớn'],['小さい','ちいさい','nhỏ, bé'],['高い','たかい','cao; đắt'],['安い','やすい','rẻ'],['新しい','あたらしい','mới'],['古い','ふるい','cũ']] },
+    { id: 'verb', title: 'Động từ', items: [['行きます','いきます','đi'],['来ます','きます','đến'],['見ます','みます','xem, nhìn'],['聞きます','ききます','nghe, hỏi'],['食べます','たべます','ăn'],['飲みます','のみます','uống'],['書きます','かきます','viết'],['読みます','よみます','đọc'],['話します','はなします','nói chuyện'],['買います','かいます','mua'],['出ます','でます','ra, đi ra'],['入ります','はいります','vào'],['休みます','やすみます','nghỉ']] },
+    { id: 'life', title: 'Đời sống', items: [['学校','がっこう','trường học'],['学生','がくせい','học sinh, sinh viên'],['日本語','にほんご','tiếng Nhật'],['本','ほん','sách'],['駅','えき','nhà ga'],['電車','でんしゃ','tàu điện'],['車','くるま','xe ô tô'],['店','みせ','cửa hàng'],['会社','かいしゃ','công ty'],['天気','てんき','thời tiết'],['雨','あめ','mưa'],['元気','げんき','khỏe mạnh']] }
+  ];
+})();

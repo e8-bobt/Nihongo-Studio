@@ -1197,3 +1197,38 @@ code {
   min-height: 148px;
   padding: 18px 14px;
 }
+
+/* v7: kanji lessons, vocab, furigana line */
+.lesson-head { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 1.5px solid var(--color-olive); font-size: 1.02rem; color: var(--color-olive-dark); }
+.lesson-head small { margin-left: auto; color: var(--color-muted); font-weight: 500; }
+.kanji-grid .key-hint { font-family: var(--font-jp); }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.vocab-card { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px; background: var(--color-white); border: 1.5px solid var(--color-olive); border-radius: 0; cursor: pointer; font-family: var(--font-vi); }
+.vocab-card:hover, .vocab-card:focus-visible { background: var(--color-olive-soft); outline: 2px solid var(--color-orange); outline-offset: 1px; }
+.vocab-word { font-family: var(--font-jp); font-size: 1.5rem; font-weight: 700; color: var(--color-ink); }
+.vocab-kana { font-family: var(--font-jp); font-size: 0.88rem; color: var(--color-olive); }
+.vocab-vi { font-size: 0.85rem; color: var(--color-muted); }
+.sentence-kana { font-family: var(--font-jp); font-size: 0.85rem; color: var(--color-muted); margin-top: 2px; }
+.empty-note { color: var(--color-muted); padding: 20px 0; }
+
+.kanji-romaji { margin-top: 4px; font-size: 0.78rem; color: var(--color-muted); }
+.vocab-ro { font-size: 0.78rem; color: var(--color-muted); font-style: italic; }
+.script-guide { margin: 20px 0 28px; border: 1.5px solid var(--color-olive); background: var(--color-white); }
+.script-guide > summary { cursor: pointer; padding: 14px 18px; font-weight: 700; font-size: 1.05rem; color: var(--color-olive-dark); }
+.script-guide > summary:focus-visible { outline: 2px solid var(--color-orange); outline-offset: -2px; }
+.script-guide > *:not(summary) { margin: 0 18px 20px; }
+.script-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.script-card { border: 1.5px solid var(--color-border); padding: 16px; }
+.script-card .jp-glyph { font-size: 2.4rem; color: var(--color-olive); }
+.script-card h3, .script-demo h3, .script-why h3 { margin: 4px 0 8px; font-size: 1rem; color: var(--color-olive-dark); }
+.script-card p, .script-why p, .script-why li { font-size: 0.9rem; line-height: 1.6; margin-bottom: 8px; }
+.script-why ul { padding-left: 20px; }
+.sc-ex { font-family: var(--font-jp); color: var(--color-muted); }
+.script-demo { background: var(--color-olive-soft); padding: 16px; }
+.demo-line { font-family: var(--font-jp); font-size: clamp(1.5rem, 5vw, 2.3rem); font-weight: 700; margin: 6px 0; word-break: keep-all; }
+.demo-ro { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 10px; }
+.demo-legend { margin-top: 12px; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 14px; }
+.sc-k { color: #C2490A; }
+.sc-h { color: var(--color-olive); }
+.sc-t { color: var(--color-ink); background: #DDE6CC; padding: 0 4px; }
+.why-ex { background: var(--color-orange-soft); padding: 10px 12px; font-family: var(--font-vi); }

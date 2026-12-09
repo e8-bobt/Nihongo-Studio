@@ -1,7 +1,7 @@
 {
   "name": "eleventh8 Nihongo — Tiếng Nhật Cho Người Mới Bắt Đầu",
   "short_name": "eleventh8 JP",
-  "description": "Ứng dụng PWA học 3 bảng chữ cái tiếng Nhật (Hiragana, Katakana, Kanji cơ bản), tổng hợp ngữ pháp N5-N4, mẫu câu giao tiếp và hướng dẫn gõ tiếng Nhật trên máy tính & điện thoại.",
+  "description": "Học tiếng Nhật cho người mới bắt đầu: Hiragana, Katakana, 85 kanji, từ vựng theo chủ đề, ngữ pháp N5 và hướng dẫn gõ.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,46 +10,65 @@
   "theme_color": "#3D5919",
   "icons": [
     {
-      "src": "./icons/icon-72x72.png",
+      "src": "icons/icon-72x72.png",
       "sizes": "72x72",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-96x96.png",
+      "src": "icons/icon-96x96.png",
       "sizes": "96x96",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-128x128.png",
+      "src": "icons/icon-128x128.png",
       "sizes": "128x128",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-144x144.png",
+      "src": "icons/icon-144x144.png",
       "sizes": "144x144",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-152x152.png",
+      "src": "icons/icon-152x152.png",
       "sizes": "152x152",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-192x192.png",
+      "src": "icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-384x384.png",
+      "src": "icons/icon-384x384.png",
       "sizes": "384x384",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-512x512.png",
+      "src": "icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "lang": "vi"
 }

@@ -1,46 +1,36 @@
-const CACHE_NAME = 'eleventh8-nihongo-v6';
-const ASSETS = [
-  './',
-  './index.html',
-  './styles.css',
-  './data.js',
-  './app.js',
-  './manifest.json',
-  './assets/logo.png',
-  './icons/icon-192x192.png',
-  './icons/icon-512x512.png'
-];
+const CACHE_NAME = 'eleventh8-nihongo-v8';
+const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.json', './assets/logo.png', './icons/icon-192x192.png', './icons/icon-512x512.png', './icons/icon-maskable-512x512.png'];
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+// Stale-while-revalidate cho file cùng nguồn và Google Fonts (để font dùng được khi offline)
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const isFont = FONT_HOSTS.includes(url.hostname);
+  if (url.origin !== location.origin && !isFont) return;
+  e.respondWith(
+    caches.match(req).then((cached) => {
+      const net = fetch(req)
+        .then((res) => {
+          if (res && (res.ok || (isFont && res.type === 'opaque'))) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
           }
-          return response;
+          return res;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
+        .catch(() => cached || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
+      return cached || net;
     })
   );
 });

@@ -65,12 +65,10 @@
   // 5. Render 3 bảng chữ cái
   let currentScript = 'hiragana';
   let currentKanaCat = 'seion';
-  let kanjiSearchQuery = '';
   let activeModalItem = null;
 
   const alphabetContainer = document.getElementById('alphabetContainer');
   const kanaCategoryFilter = document.getElementById('kanaCategoryFilter');
-  const kanjiSearchBox = document.getElementById('kanjiSearchBox');
 
   function renderAlphabets() {
     alphabetContainer.innerHTML = '';
@@ -78,7 +76,6 @@
 
     if (currentScript === 'hiragana' || currentScript === 'katakana') {
       kanaCategoryFilter.classList.remove('hidden');
-      kanjiSearchBox.classList.add('hidden');
       if (currentKanaCat === 'yoon') alphabetContainer.classList.add('yoon-grid');
 
       const items = NIHONGO_DATA[currentScript][currentKanaCat] || [];
@@ -109,47 +106,6 @@
         });
         alphabetContainer.appendChild(card);
       });
-    } else {
-      kanaCategoryFilter.classList.add('hidden');
-      kanjiSearchBox.classList.remove('hidden');
-      alphabetContainer.classList.add('kanji-grid');
-
-      const q = kanjiSearchQuery.trim().toLowerCase();
-      const list = NIHONGO_DATA.kanji.filter((k) => {
-        if (!q) return true;
-        return (
-          k.char.includes(q) ||
-          k.hv.toLowerCase().includes(q) ||
-          k.mean.toLowerCase().includes(q) ||
-          k.on.toLowerCase().includes(q) ||
-          k.kun.toLowerCase().includes(q) ||
-          k.key.toLowerCase().includes(q)
-        );
-      });
-
-      list.forEach((k) => {
-        const card = document.createElement('div');
-        card.className = 'char-card' + (masteredSet.has(k.char) ? ' mastered' : '');
-        card.innerHTML = `
-          <div class="jp-glyph">${k.char}</div>
-          <div class="kanji-hanviet">${k.hv}</div>
-          <div class="kanji-meaning">${k.mean}</div>
-          <div class="key-hint">Gõ: <span class="font-brand">${k.key}</span></div>
-        `;
-        card.addEventListener('click', () => {
-          const cleanSpeak = k.ex.split('(')[0].trim();
-          speakJP(cleanSpeak);
-          openCharModal({
-            char: k.char,
-            badge: `KANJI N5 · ${k.hv}`,
-            title: `${k.hv} — ${k.mean}`,
-            desc: `Ví dụ thực tế: ${k.ex}`,
-            meta: `Âm On: ${k.on} | Âm Kun: ${k.kun} | Gõ Romaji: ${k.key}`,
-            speakText: cleanSpeak
-          });
-        });
-        alphabetContainer.appendChild(card);
-      });
     }
   }
 
@@ -172,8 +128,8 @@
   });
 
   document.getElementById('kanjiSearchInput').addEventListener('input', (e) => {
-    kanjiSearchQuery = e.target.value;
-    renderAlphabets();
+    kanjiQuery = e.target.value;
+    renderKanji();
   });
 
   // Modal xử lý
@@ -218,7 +174,144 @@
     saveMastered();
     updateMasterBtnLabel();
     renderAlphabets();
+    renderKanji();
   });
+
+  // 5b. Kanji (section riêng) & Từ vựng
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC');
+  const kanaOf = (ex) => { const m = ex.match(/\(([^\s)]+)\s*-/); return m ? m[1] : ex.split('(')[0].trim(); };
+  // <romaji>
+  const ROMA = (() => {
+    const m = {};
+    ['hiragana', 'katakana'].forEach((s) => ['seion', 'dakuon', 'yoon'].forEach((c) => NIHONGO_DATA[s][c].forEach((x) => { if (!x.empty) m[x.char] = x.ro.split(' ')[0]; })));
+    m['を'] = 'o'; m['ヲ'] = 'o'; m['ん'] = 'n'; m['ン'] = 'n';
+    return m;
+  })();
+  function toRomaji(kana) {
+    let out = '', i = 0, gem = false;
+    while (i < kana.length) {
+      const one = kana[i], two = kana.substr(i, 2);
+      if (one === 'っ' || one === 'ッ') { gem = true; i += 1; continue; }
+      if (one === 'ー') { out += out.slice(-1); i += 1; continue; }
+      let r, len = 1;
+      if (two.length === 2 && ROMA[two]) { r = ROMA[two]; len = 2; } else if (ROMA[one]) { r = ROMA[one]; } else { out += one; i += 1; continue; }
+      if (gem) { r = (r.startsWith('ch') ? 't' : r[0]) + r; gem = false; }
+      if (r === 'n' && /^[aiueoy]/.test(ROMA[kana[i + len]] || '')) r = "n'";
+      out += r; i += len;
+    }
+    return out;
+  }
+  // </romaji>
+  let kanjiGroup = 'all';
+  let kanjiQuery = '';
+  let vocabTopic = 'all';
+
+  function buildPills(el, current, onPick) {
+    el.innerHTML = '';
+    [{ id: 'all', title: 'Tất cả' }, ...NIHONGO_DATA.kanjiGroups].forEach((g) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (g.id === current ? ' active' : '');
+      b.textContent = g.title;
+      b.addEventListener('click', () => onPick(g.id));
+      el.appendChild(b);
+    });
+  }
+
+  function kanjiCard(k) {
+    const card = document.createElement('div');
+    card.className = 'char-card' + (masteredSet.has(k.char) ? ' mastered' : '');
+    card.innerHTML = `
+      <div class="jp-glyph">${k.char}</div>
+      <div class="kanji-meaning">${k.mean}</div>
+      <div class="key-hint">${k.on} · ${k.kun}</div>
+      <div class="kanji-romaji">${k.key}</div>
+    `;
+    card.addEventListener('click', () => {
+      const read = kanaOf(k.ex);
+      const grp = NIHONGO_DATA.kanjiGroups.find((g) => g.chars.includes(k.char));
+      speakJP(read);
+      openCharModal({
+        char: k.char,
+        badge: `KANJI · ${grp ? grp.title : ''}`,
+        title: k.mean,
+        desc: `Ví dụ: ${k.ex} · ${toRomaji(read)}`,
+        meta: `Âm On: ${k.on} | Âm Kun: ${k.kun} | Gõ Romaji: ${k.key}`,
+        speakText: read
+      });
+    });
+    return card;
+  }
+
+  function renderKanji() {
+    const box = document.getElementById('kanjiContainer');
+    box.innerHTML = '';
+    buildPills(document.getElementById('kanjiGroupFilter'), kanjiGroup, (id) => { kanjiGroup = id; renderKanji(); });
+    const q = norm(kanjiQuery.trim());
+    const byChar = new Map(NIHONGO_DATA.kanji.map((k) => [k.char, k]));
+    let lessonNo = 0;
+    NIHONGO_DATA.kanjiGroups.forEach((g) => {
+      const chars = [...g.chars];
+      const n = Math.ceil(chars.length / 8);
+      const size = Math.ceil(chars.length / n);
+      for (let i = 0; i < n; i++) {
+        lessonNo += 1;
+        if (kanjiGroup !== 'all' && kanjiGroup !== g.id) continue;
+        const list = chars.slice(i * size, (i + 1) * size).map((c) => byChar.get(c))
+          .filter((k) => !q || norm([k.char, k.mean, k.on, k.kun, k.key].join(' ')).includes(q));
+        if (!list.length) continue;
+        const done = list.filter((k) => masteredSet.has(k.char)).length;
+        const head = document.createElement('h3');
+        head.className = 'lesson-head';
+        head.innerHTML = `<span class="font-brand">Bài ${lessonNo}</span> ${g.title} <small>${done}/${list.length} đã thuộc</small>`;
+        const grid = document.createElement('div');
+        grid.className = 'alphabet-grid kanji-grid';
+        list.forEach((k) => grid.appendChild(kanjiCard(k)));
+        box.append(head, grid);
+      }
+    });
+    if (!box.children.length) box.innerHTML = '<p class="empty-note">Không tìm thấy kanji phù hợp. Thử gõ nghĩa, cách đọc hoặc Romaji.</p>';
+  }
+
+  function renderVocab() {
+    const box = document.getElementById('vocabContainer');
+    box.innerHTML = '';
+    buildPills(document.getElementById('vocabFilter'), vocabTopic, (id) => { vocabTopic = id; renderVocab(); });
+    NIHONGO_DATA.vocab.filter((t) => vocabTopic === 'all' || t.id === vocabTopic).forEach((t) => {
+      const head = document.createElement('h3');
+      head.className = 'lesson-head';
+      head.innerHTML = `${t.title} <small>${t.items.length} từ</small>`;
+      const grid = document.createElement('div');
+      grid.className = 'vocab-grid';
+      t.items.forEach(([w, kana, vi]) => {
+        const c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'vocab-card';
+        c.innerHTML = `<span class="vocab-word">${w}</span><span class="vocab-kana">${kana}</span><span class="vocab-ro">${toRomaji(kana)}</span><span class="vocab-vi">${vi}</span>`;
+        c.addEventListener('click', () => speakJP(kana));
+        grid.appendChild(c);
+      });
+      box.append(head, grid);
+    });
+  }
+
+  // 5c. Giải thích 3 loại chữ
+  const DEMO_MIX = [['私', 'k'], ['は', 'h'], ['コーヒー', 't'], ['を', 'h'], ['飲', 'k'], ['みます', 'h']];
+  function renderDemo(mode) {
+    const line = document.getElementById('demoLine');
+    line.innerHTML = mode === 'hira'
+      ? '<span class="sc-h">わたしはこーひーをのみます</span>'
+      : DEMO_MIX.map(([t, c]) => `<span class="sc-${c}">${t}</span>`).join('');
+    document.querySelectorAll('[data-demo]').forEach((b) => b.classList.toggle('active', b.dataset.demo === mode));
+  }
+  document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => renderDemo(b.dataset.demo)));
+  document.getElementById('whyKanjiBtn').addEventListener('click', () => {
+    document.querySelector('.nav-tab[data-tab="alphabets"]').click();
+    const g = document.getElementById('scriptGuide');
+    g.open = true;
+    g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  renderDemo('mix');
 
   // 6. Render Ngữ pháp
   let currentGrammarCat = 'all';
@@ -227,17 +320,17 @@
   function renderGrammar() {
     const container = document.getElementById('grammarList');
     container.innerHTML = '';
-    const q = grammarSearchText.trim().toLowerCase();
+    const q = norm(grammarSearchText.trim());
 
     const filtered = NIHONGO_DATA.grammar.filter((g) => {
       const matchCat = currentGrammarCat === 'all' || g.cat === currentGrammarCat;
       const matchText =
         !q ||
-        g.pattern.toLowerCase().includes(q) ||
-        g.meaning.toLowerCase().includes(q) ||
-        g.usage.toLowerCase().includes(q) ||
-        g.jp.toLowerCase().includes(q) ||
-        g.vi.toLowerCase().includes(q);
+        norm(g.pattern).includes(q) ||
+        norm(g.meaning).includes(q) ||
+        norm(g.usage).includes(q) ||
+        norm(g.jp).includes(q) ||
+        norm(g.vi).includes(q);
       return matchCat && matchText;
     });
 
@@ -297,6 +390,7 @@
         <div class="sentence-top">
           <div>
             <div class="sentence-jp">${s.jp}</div>
+            <div class="sentence-kana">${s.kana || ''}</div>
             <div class="sentence-ro font-brand">${s.ro}</div>
             <div class="sentence-vi">${s.vi}</div>
           </div>
@@ -304,7 +398,7 @@
         </div>
         <div class="token-breakdown">${tokensHtml}</div>
       `;
-      card.querySelector('.btn-speak-sm').addEventListener('click', () => speakJP(s.jp));
+      card.querySelector('.btn-speak-sm').addEventListener('click', () => speakJP(s.kana || s.jp));
       container.appendChild(card);
     });
   }
@@ -353,50 +447,32 @@
     a:'あ',i:'い',u:'う',e:'え',o:'お','-':'ー'
   };
 
+  Object.assign(ROMAJI_MAP, {
+    xa: 'ぁ', xi: 'ぃ', xu: 'ぅ', xe: 'ぇ', xo: 'ぉ', la: 'ぁ', li: 'ぃ', lu: 'ぅ', le: 'ぇ', lo: 'ぉ',
+    xya: 'ゃ', xyu: 'ゅ', xyo: 'ょ', lya: 'ゃ', lyu: 'ゅ', lyo: 'ょ', xtu: 'っ', xtsu: 'っ', ltu: 'っ', ltsu: 'っ', xwa: 'ゎ',
+    fa: 'ふぁ', fi: 'ふぃ', fe: 'ふぇ', fo: 'ふぉ', thi: 'てぃ', dhi: 'でぃ', wi: 'うぃ', we: 'うぇ', je: 'じぇ', she: 'しぇ', che: 'ちぇ',
+    '.': '。', ',': '、'
+  });
+
   function romajiToHiragana(input) {
-    let str = input.toLowerCase();
-    let res = '';
+    const s = input.toLowerCase();
+    let out = '';
     let i = 0;
-    while (i < str.length) {
-      // Âm ngắt (gấp đôi phụ âm trừ n)
-      if (
-        i + 1 < str.length &&
-        str[i] === str[i + 1] &&
-        'bcdfghjklmpqrstvwxyz'.includes(str[i]) &&
-        str[i] !== 'n'
-      ) {
-        res += 'っ';
-        i += 1;
-        continue;
+    while (i < s.length) {
+      const c = s[i];
+      const n = s[i + 1];
+      if (c === 'n' && (n === "'" || n === 'n')) { out += 'ん'; i += 2; continue; }
+      if (c === 'n' && (!n || !/[aiueoy]/.test(n))) { out += 'ん'; i += 1; continue; }
+      if (c === n && /[bcdfghjkmpqrstvwxyz]/.test(c)) { out += 'っ'; i += 1; continue; }
+      if (c === 't' && n === 'c' && s[i + 2] === 'h') { out += 'っ'; i += 1; continue; }
+      let hit = false;
+      for (let len = 4; len >= 1; len--) {
+        const k = s.substr(i, len);
+        if (ROMAJI_MAP[k]) { out += ROMAJI_MAP[k]; i += len; hit = true; break; }
       }
-      // Xử lý 'n' đứng trước phụ âm khác n/y hoặc cuối chuỗi khi có khoảng trắng
-      if (str[i] === 'n' && i + 1 < str.length && !'aiueony'.includes(str[i + 1])) {
-        res += 'ん';
-        i += 1;
-        continue;
-      }
-      const tri = str.slice(i, i + 3);
-      if (ROMAJI_MAP[tri]) {
-        res += ROMAJI_MAP[tri];
-        i += 3;
-        continue;
-      }
-      const bi = str.slice(i, i + 2);
-      if (ROMAJI_MAP[bi]) {
-        res += ROMAJI_MAP[bi];
-        i += 2;
-        continue;
-      }
-      const uni = str[i];
-      if (ROMAJI_MAP[uni]) {
-        res += ROMAJI_MAP[uni];
-        i += 1;
-        continue;
-      }
-      res += str[i];
-      i += 1;
+      if (!hit) { out += c; i += 1; }
     }
-    return res;
+    return out;
   }
 
   function hiraToKata(hira) {
@@ -433,40 +509,44 @@
   // 10. Trắc nghiệm nhanh
   let quizScore = 0;
   let quizTotal = 0;
+  let quizTimer = null;
   let currentQuestion = null;
+  const QUIZ_HINT = {
+    hiragana: 'Chọn phiên âm Romaji đúng',
+    katakana: 'Chọn phiên âm Romaji đúng',
+    kanji: 'Chọn nghĩa đúng của chữ kanji',
+    kanjiread: 'Chọn cách đọc (hiragana) đúng',
+    vocab: 'Chọn nghĩa tiếng Việt đúng'
+  };
 
   function getQuizPool(mode) {
-    if (mode === 'hiragana') {
-      return [...NIHONGO_DATA.hiragana.seion, ...NIHONGO_DATA.hiragana.dakuon]
-        .filter((x) => !x.empty)
-        .map((x) => ({ prompt: x.char, answer: x.ro }));
+    if (mode === 'hiragana' || mode === 'katakana') {
+      const d = NIHONGO_DATA[mode];
+      return [...d.seion, ...d.dakuon, ...d.yoon].filter((x) => !x.empty).map((x) => ({ prompt: x.char, answer: x.ro, speak: x.char }));
     }
-    if (mode === 'katakana') {
-      return [...NIHONGO_DATA.katakana.seion, ...NIHONGO_DATA.katakana.dakuon]
-        .filter((x) => !x.empty)
-        .map((x) => ({ prompt: x.char, answer: x.ro }));
+    if (mode === 'kanjiread') {
+      return NIHONGO_DATA.kanji.map((k) => ({ prompt: k.ex.split('(')[0].trim(), answer: `${kanaOf(k.ex)} (${toRomaji(kanaOf(k.ex))})`, speak: kanaOf(k.ex) }));
     }
-    return NIHONGO_DATA.kanji.map((k) => ({
-      prompt: k.char,
-      answer: `${k.hv} (${k.mean})`
-    }));
+    if (mode === 'vocab') {
+      return NIHONGO_DATA.vocab.flatMap((t) => t.items.map(([w, kana, vi]) => ({ prompt: w, answer: vi, speak: kana })));
+    }
+    return NIHONGO_DATA.kanji.map((k) => ({ prompt: k.char, answer: k.mean, speak: kanaOf(k.ex) }));
   }
 
   function nextQuizQuestion() {
+    clearTimeout(quizTimer);
     const mode = document.getElementById('quizMode').value;
     const pool = getQuizPool(mode);
     const correct = pool[Math.floor(Math.random() * pool.length)];
     const optionsSet = new Set([correct.answer]);
     while (optionsSet.size < 4) {
-      const rand = pool[Math.floor(Math.random() * pool.length)];
-      optionsSet.add(rand.answer);
+      optionsSet.add(pool[Math.floor(Math.random() * pool.length)].answer);
     }
     const options = [...optionsSet].sort(() => Math.random() - 0.5);
     currentQuestion = correct;
 
     document.getElementById('quizPromptChar').textContent = correct.prompt;
-    document.getElementById('quizSubHint').textContent =
-      mode === 'kanji' ? 'Chọn âm Hán Việt & nghĩa đúng' : 'Chọn phiên âm Romaji đúng';
+    document.getElementById('quizSubHint').textContent = QUIZ_HINT[mode];
     document.getElementById('quizFeedback').textContent = '';
 
     const optContainer = document.getElementById('quizOptions');
@@ -474,7 +554,7 @@
     options.forEach((opt) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = currentQuizMode !== 'kanji' ? 'quiz-opt-btn font-brand' : 'quiz-opt-btn';
+      btn.className = 'quiz-opt-btn' + (mode === 'hiragana' || mode === 'katakana' ? ' font-brand' : '');
       btn.textContent = opt;
       btn.addEventListener('click', () => {
         if (btn.disabled) return;
@@ -484,14 +564,14 @@
           quizScore += 1;
           btn.classList.add('correct');
           document.getElementById('quizFeedback').textContent = 'Chính xác! Đang chuyển câu tiếp theo...';
-          speakJP(correct.prompt);
+          speakJP(correct.speak);
         } else {
           btn.classList.add('wrong');
           document.getElementById('quizFeedback').textContent = `Chưa đúng. Đáp án là: ${correct.answer}`;
         }
         document.getElementById('quizScore').textContent = quizScore;
         document.getElementById('quizTotal').textContent = quizTotal;
-        setTimeout(nextQuizQuestion, 1150);
+        quizTimer = setTimeout(nextQuizQuestion, 1150);
       });
       optContainer.appendChild(btn);
     });
@@ -501,6 +581,9 @@
 
   // Khởi tạo giao diện ban đầu
   renderAlphabets();
+  renderKanji();
+  renderVocab();
+  document.querySelector('[data-gcat="all"]').textContent = `Tất cả (${NIHONGO_DATA.grammar.length} mẫu)`;
   renderGrammar();
   renderSentences();
   nextQuizQuestion();
